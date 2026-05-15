@@ -24,7 +24,7 @@
         </a>
 
         <nav class="site-nav">
-          <a class="active" href="#">Home</a>
+          <a class="active" href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#founder">Founder</a>
           <a href="#solutions">Why Ease</a>
@@ -33,12 +33,18 @@
           <a href="#contact">Contact</a>
         </nav>
 
+        <button class="nav-toggle" aria-label="Toggle navigation" type="button">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
         <a class="primary-btn nav-btn" href="#contact">Let's Connect</a>
       </div>
     </header>
 
     <main>
-      <section class="hero-section">
+      <section id="home" class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Innovate. Collaborate. Elevate.</p>
@@ -101,7 +107,7 @@ Empowering startups, freelancers, and growing teams with flexible workspaces, sm
               scale with confidence.
             </p>
             <!-- <div class="signature">Ease Coworking</div> -->
-            <a class="primary-btn small-btn" href="#work">More About Us</a>
+            <a class="primary-btn small-btn" href="#founder">More About Us</a>
           </div>
         </div>
       </section>
@@ -530,7 +536,8 @@ Empowering startups, freelancers, and growing teams with flexible workspaces, sm
                 </label>
                 <label>
                   <span>Phone Number</span>
-                  <input type="tel" name="phone" placeholder="Enter your number" required />
+                  <input type="tel" name="phone" placeholder="Enter your number" pattern="[0-9]{10}" required />
+                  <span class="phone-error-hint">Please enter exactly 10 digits</span>
                 </label>
                 <label> 
                   <span>Company Name</span>
