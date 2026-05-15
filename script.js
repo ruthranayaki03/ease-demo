@@ -146,6 +146,27 @@ purposeRevealElements.forEach((element) => {
 });
 
 const siteHeader = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector(".site-nav");
+
+if (navToggle && siteNav) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.classList.toggle("is-active");
+    siteNav.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("nav-open", isOpen);
+  });
+
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navToggle.classList.remove("is-active");
+      siteNav.classList.remove("is-open");
+      document.body.classList.remove("nav-open");
+    });
+  });
+}
+
+const navLinks = document.querySelectorAll(".site-nav a");
+const sections = document.querySelectorAll("section[id]");
 
 const syncHeaderState = () => {
   if (!siteHeader) {
@@ -155,8 +176,35 @@ const syncHeaderState = () => {
   siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
 };
 
+const syncNavActiveState = () => {
+  let currentSectionId = "home";
+  const scrollPosition = window.scrollY + 160;
+
+  // Handle bottom of the page
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+    currentSectionId = "contact";
+  } else {
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      if (scrollPosition >= sectionTop) {
+        currentSectionId = section.getAttribute("id") || "home";
+      }
+    });
+  }
+
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    link.classList.toggle("active", href === `#${currentSectionId}`);
+  });
+};
+
 syncHeaderState();
-window.addEventListener("scroll", syncHeaderState, { passive: true });
+syncNavActiveState();
+
+window.addEventListener("scroll", () => {
+  syncHeaderState();
+  syncNavActiveState();
+}, { passive: true });
 
 const galleryTriggers = document.querySelectorAll("[data-gallery-src]");
 const galleryLightbox = document.querySelector(".gallery-lightbox");
@@ -252,8 +300,8 @@ if (contactForm instanceof HTMLFormElement) {
   };
 
   const validatePhone = (phone) => {
-    // Basic 10 digit validation
-    return /^\d{10}$/.test(phone.replace(/\D/g, ""));
+    // Strict 10 digit validation
+    return /^\d{10}$/.test(phone);
   };
 
   const isFieldValid = (field) => {
